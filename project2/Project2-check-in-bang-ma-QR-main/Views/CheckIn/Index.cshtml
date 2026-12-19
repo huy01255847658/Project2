@@ -1,0 +1,88 @@
+@model List<EventHub.Models.SuKien>
+@{
+    ViewData["Title"] = "Check-in";
+    var homNay = DateTime.Today;
+    var soHomNay = Model.Count(x => x.ThoiGianBatDau.Date == homNay);
+    var soSapDienRa = Model.Count(x => x.ThoiGianBatDau.Date > homNay);
+    var soDaQua = Model.Count(x => x.ThoiGianBatDau.Date < homNay);
+}
+
+<div class="container ci-wrap">
+    <header class="ci-head">
+        <div>
+            <span class="hm-eyebrow">Vận hành cổng</span>
+            <h1 class="ci-title">Trạm Check-in sự kiện</h1>
+            <p class="ci-sub">
+                @(Model.Any()
+                    ? $"Bạn được phân công phụ trách {Model.Count} sự kiện. Chọn sự kiện bên dưới để mở máy quét QR."
+                    : "Theo dõi các sự kiện bạn được phân công phụ trách kiểm soát vé tại cổng.")
+            </p>
+        </div>
+    </header>
+
+    @if (Model.Any())
+    {
+        <div class="nt-stats ci-stats-3">
+            <div class="nt-stat">
+                <div class="nt-stat-num">@Model.Count</div>
+                <div class="nt-stat-label">Tổng sự kiện được giao</div>
+            </div>
+            <div class="nt-stat is-wait">
+                <div class="nt-stat-num" style="color:#ea580c;">@soHomNay</div>
+                <div class="nt-stat-label">Diễn ra hôm nay</div>
+            </div>
+            <div class="nt-stat is-ok">
+                <div class="nt-stat-num text-success">@soSapDienRa</div>
+                <div class="nt-stat-label">Sắp diễn ra (@soDaQua đã qua)</div>
+            </div>
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="ci-empty">
+            <div class="ci-empty-icon" aria-hidden="true"><i class="bi bi-upc-scan"></i></div>
+            <h2>Chưa có sự kiện nào</h2>
+            <p>Bạn chưa được phân công check-in. Liên hệ quản trị viên hoặc ban tổ chức để được thêm vào sự kiện.</p>
+        </div>
+    }
+    else
+    {
+        <div class="ci-list">
+            @foreach (var sk in Model.OrderByDescending(x => x.ThoiGianBatDau.Date == homNay).ThenBy(x => x.ThoiGianBatDau))
+            {
+                var laHomNay = sk.ThoiGianBatDau.Date == homNay;
+                var daQua = sk.ThoiGianBatDau.Date < homNay;
+                var trangThai = laHomNay ? "Hôm nay" : (daQua ? "Đã diễn ra" : "Sắp diễn ra");
+                var lop = laHomNay ? "is-today" : (daQua ? "is-past" : "is-upcoming");
+
+                <a class="ci-card @lop" asp-action="Quet" asp-route-maSuKien="@sk.MaSuKien">
+                    <div class="ci-date" aria-hidden="true">
+                        <span class="ci-day">@sk.ThoiGianBatDau.ToString("dd")</span>
+                        <span class="ci-month">Th@(sk.ThoiGianBatDau.Month)</span>
+                    </div>
+
+                    <div class="ci-body">
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                            <span class="ci-badge mb-0">@trangThai</span>
+                            @if (laHomNay)
+                            {
+                                <span class="small fw-semibold text-warning-emphasis"><i class="bi bi-lightning-charge-fill"></i> Ưu tiên hôm nay</span>
+                            }
+                        </div>
+                        <h2 class="ci-name">@sk.TieuDe</h2>
+                        <p class="ci-meta">
+                            <span><i class="bi bi-clock me-1"></i>@sk.ThoiGianBatDau.ToString("HH:mm, dd/MM/yyyy")</span>
+                            @if (!string.IsNullOrWhiteSpace(sk.DiaDiem))
+                            {
+                                <span><i class="bi bi-geo-alt me-1"></i>@sk.DiaDiem</span>
+                            }
+                        </p>
+                    </div>
+
+                    <span class="ci-action"><i class="bi bi-qr-code-scan me-1"></i> Mở trạm quét</span>
+                </a>
+            }
+        </div>
+    }
+</div>

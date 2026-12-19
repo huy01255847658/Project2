@@ -1,0 +1,27 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Đã xảy ra lỗi";
+}
+
+<div class="container eh-form-shell">
+    <div class="eh-form-card text-center py-5">
+        <div class="ci-empty-icon mb-3" style="background: var(--eh-rose-soft); color: var(--eh-rose);">
+            <i class="bi bi-exclamation-octagon"></i>
+        </div>
+        <h1 class="ci-title mb-2">Đã xảy ra lỗi khi xử lý yêu cầu</h1>
+        <p class="ci-sub mx-auto mb-4">
+            Hệ thống gặp sự cố ngoài ý muốn. Vui lòng thử lại sau hoặc quay về trang chủ.
+        </p>
+
+        @if (Model.ShowRequestId)
+        {
+            <p class="small text-muted mb-4">
+                Mã yêu cầu: <code class="px-2 py-1 bg-light rounded border">@Model.RequestId</code>
+            </p>
+        }
+
+        <a asp-controller="Home" asp-action="Index" class="dg-add">
+            <i class="bi bi-house-door"></i> Về trang chủ
+        </a>
+    </div>
+</div>

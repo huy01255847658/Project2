@@ -1,0 +1,31 @@
+@{
+    if (ViewData.TryGetValue("ParentLayout", out var parentLayout) && parentLayout !=  null)
+    {
+        Layout = parentLayout.ToString();
+    }
+    else
+    {
+        Layout = "/Areas/Identity/Pages/_Layout.cshtml";
+    }
+}
+
+<div class="container pf-wrap">
+    <header class="pf-head">
+        <span class="hm-eyebrow">Bảo mật &amp; Thiết lập</span>
+        <h1 class="pf-title">Quản lý tài khoản</h1>
+        <p class="pf-sub">Cập nhật mật khẩu, email và tùy chọn bảo mật cho tài khoản của bạn.</p>
+    </header>
+
+    <div class="pf-layout">
+        <aside class="pf-card p-3">
+            <partial name="_ManageNav" />
+        </aside>
+        <div class="eh-form-card">
+            @RenderBody()
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @RenderSection("Scripts", required: false)
+}

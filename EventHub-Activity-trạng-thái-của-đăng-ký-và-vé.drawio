@@ -1,0 +1,85 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="st1" name="Trạng thái đăng ký và vé">
+    <mxGraphModel dx="1569" dy="1043" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1350" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="v3" parent="1" style="text;html=1;align=left;fontSize=16;fontStyle=1;fontColor=#1B1F24;" value="Sơ đồ trạng thái của đăng ký và vé" vertex="1">
+          <mxGeometry height="30" width="280" x="470" as="geometry" />
+        </mxCell>
+        <mxCell id="v6" parent="1" style="ellipse;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="266" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="v7" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontSize=12;fontColor=#1B1F24;" value="&lt;b&gt;DaDangKy&lt;/b&gt;&lt;br&gt;Đã đăng ký" vertex="1">
+          <mxGeometry height="70" width="220" x="170" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="v8" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontSize=12;fontColor=#1B1F24;" value="&lt;b&gt;DaHuy&lt;/b&gt;&lt;br&gt;Đã hủy" vertex="1">
+          <mxGeometry height="70" width="220" x="170" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="v6" style="html=1;endArrow=block;endFill=1;strokeColor=#8A94A6;fontSize=11;labelBackgroundColor=#FFFFFF;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontColor=#5A626E;" target="v7" value="Đăng ký sự kiện (BR-01, BR-02, BR-03)">
+          <mxGeometry relative="1" x="-0.1111" y="100" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="v7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#8A94A6;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;fontColor=#5A626E;" target="v8" value="Hủy đăng ký&#xa;[trước giờ bắt đầu]&#xa;(BR-05)">
+          <mxGeometry relative="1" y="-55" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="v8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#8A94A6;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;fontColor=#5A626E;" target="v7" value="Đăng ký lại:&#xa;dùng lại bản ghi cũ&#xa;(BR-03)">
+          <mxGeometry relative="1" y="-55" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v12" parent="1" style="ellipse;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="826" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="v13" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontSize=12;fontColor=#1B1F24;" value="&lt;b&gt;HopLe&lt;/b&gt;&lt;br&gt;Hợp lệ" vertex="1">
+          <mxGeometry height="70" width="200" x="740" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="v14" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontSize=12;fontColor=#1B1F24;" value="&lt;b&gt;DaSuDung&lt;/b&gt;&lt;br&gt;Đã sử dụng" vertex="1">
+          <mxGeometry height="70" width="200" x="1090" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="v15" parent="1" style="ellipse;shape=endState;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" value="" vertex="1">
+          <mxGeometry height="32" width="32" x="1174" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="v16" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontSize=12;fontColor=#1B1F24;" value="&lt;b&gt;DaHuy&lt;/b&gt;&lt;br&gt;Đã hủy" vertex="1">
+          <mxGeometry height="70" width="200" x="740" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="v12" style="html=1;endArrow=block;endFill=1;strokeColor=#8A94A6;fontSize=11;labelBackgroundColor=#FFFFFF;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontColor=#5A626E;" target="v13" value="Phát hành vé khi đăng ký&#xa;thành công (BR-04)">
+          <mxGeometry relative="1" x="-0.1111" y="70" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="v13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#8A94A6;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#5A626E;" target="v14" value="Check-in thành công&#xa;(BR-07)">
+          <mxGeometry relative="1" x="-0.0667" y="-25" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="v14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#8A94A6;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#5A626E;" target="v15" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="v13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#8A94A6;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;fontColor=#5A626E;" target="v16" value="Hủy đăng ký&#xa;(vé vô hiệu)">
+          <mxGeometry relative="1" y="-40" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e21" edge="1" parent="1" source="v16" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#8A94A6;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;fontColor=#5A626E;" target="v13" value="Đăng ký lại:&#xa;cấp số vé mới">
+          <mxGeometry relative="1" y="-40" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e22" edge="1" parent="1" source="v7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#8A94A6;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#5A626E;" target="v13" value="đăng ký thành công → phát hành vé HopLe">
+          <mxGeometry relative="1" x="0.0286" y="-15" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e23" edge="1" parent="1" source="v8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#8A94A6;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#5A626E;" target="v16" value="hủy đăng ký → vé DaHuy">
+          <mxGeometry relative="1" x="-0.0286" y="-15" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

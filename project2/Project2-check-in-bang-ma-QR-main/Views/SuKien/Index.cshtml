@@ -1,0 +1,166 @@
+@model IEnumerable<EventHub.Models.SuKien>
+@using EventHub.Models
+@{
+    ViewData["Title"] = "Khám phá sự kiện";
+    var chuDes = ViewBag.ChuDes as List<EventHub.Models.ChuDe> ?? new();
+    int? maChuDe = ViewBag.MaChuDe as int?;
+    string? tuKhoa = ViewBag.TuKhoa as string;
+    var soChoMap = ViewBag.SoChoMap as Dictionary<int, VwSoChoConLai> ?? new();
+    var tong = Model.Count();
+}
+
+<div class="container sk-wrap">
+    <header class="sk-hero-head">
+        <div class="position-relative z-1 d-flex flex-wrap justify-content-between align-items-end gap-3">
+            <div>
+                <span class="hm-badge mb-2">
+                    <i class="bi bi-calendar2-week"></i> Khám phá lịch sự kiện
+                </span>
+                <h1 class="ci-title">Sự kiện &amp; Hội thảo</h1>
+                <p class="ci-sub">Tìm sự kiện phù hợp, xem chi tiết các phiên hội thảo và đăng ký giữ chỗ trực tuyến.</p>
+            </div>
+            <div class="text-white-50 small fw-semibold">
+                Hiển thị <strong class="text-white">@tong</strong> sự kiện
+            </div>
+        </div>
+    </header>
+
+    <form method="get" asp-action="Index" class="nt-filter">
+        <div class="nt-filter-search">
+            <label for="tuKhoa" class="visually-hidden">Từ khóa</label>
+            <div class="input-group">
+                <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                <input id="tuKhoa" type="text" name="tuKhoa" value="@tuKhoa" class="form-control border-start-0 ps-0"
+                       placeholder="Tìm theo tên sự kiện hoặc địa điểm..." />
+            </div>
+        </div>
+        <div class="nt-filter-status">
+            <label for="maChuDe" class="visually-hidden">Chủ đề</label>
+            <select id="maChuDe" name="maChuDe" class="form-select">
+                <option value="">Tất cả chủ đề</option>
+                @foreach (var cd in chuDes)
+                {
+                    <option value="@cd.MaChuDe" selected="@(maChuDe == cd.MaChuDe)">@cd.TenChuDe</option>
+                }
+            </select>
+        </div>
+        <div class="nt-filter-actions">
+            <button type="submit" class="dg-add nt-btn"><i class="bi bi-funnel"></i> Lọc</button>
+            <a asp-action="Index" class="nt-ghost">Đặt lại</a>
+        </div>
+    </form>
+
+    @if (chuDes.Any())
+    {
+        <div class="hm-topics-scroll mb-4">
+            <a asp-action="Index" asp-route-tuKhoa="@tuKhoa" class="hm-topic-chip @(maChuDe == null ? "is-active" : "")">
+                Tất cả
+            </a>
+            @foreach (var cd in chuDes)
+            {
+                <a asp-action="Index" asp-route-maChuDe="@cd.MaChuDe" asp-route-tuKhoa="@tuKhoa"
+                   class="hm-topic-chip @(maChuDe == cd.MaChuDe ? "is-active" : "")">
+                    @cd.TenChuDe
+                </a>
+            }
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="ci-empty">
+            <div class="ci-empty-icon" aria-hidden="true"><i class="bi bi-search"></i></div>
+            <h2>Chưa có sự kiện phù hợp</h2>
+            <p>Thử đổi từ khóa hoặc chọn chủ đề khác, hoặc nhấn Đặt lại để xem tất cả sự kiện.</p>
+            <a asp-action="Index" class="dg-add mt-3">Xem tất cả sự kiện</a>
+        </div>
+    }
+    else
+    {
+        <div class="sk-grid">
+            @foreach (var item in Model)
+            {
+                soChoMap.TryGetValue(item.MaSuKien, out var cho);
+                var conLai = cho?.SoChoConLai ?? item.SucChua;
+                <article class="sk-card">
+                    <div class="sk-cover-wrap">
+                        <a asp-action="Details" asp-route-id="@item.MaSuKien" class="sk-cover-link" aria-label="Xem @item.TieuDe">
+                            @if (!string.IsNullOrWhiteSpace(item.AnhBia))
+                            {
+                                <img src="@item.AnhBia" class="sk-cover" alt="@item.TieuDe" loading="lazy" />
+                            }
+                            else
+                            {
+                                <div class="sk-cover sk-cover-empty" aria-hidden="true">
+                                    <i class="bi bi-calendar2-event"></i>
+                                </div>
+                            }
+                        </a>
+                        <div class="sk-date-float" aria-hidden="true">
+                            <strong>@item.ThoiGianBatDau.ToString("dd")</strong>
+                            <span>Th@(item.ThoiGianBatDau.Month)</span>
+                        </div>
+                        <span class="ql-st is-@item.TrangThai sk-status-float">@ThoiGianHelper.NhanSuKien(item.TrangThai)</span>
+                    </div>
+
+                    <div class="sk-body">
+                        <div class="sk-tags">
+                            @if (!string.IsNullOrWhiteSpace(item.MaChuDeNavigation?.TenChuDe))
+                            {
+                                <span class="sk-topic">@item.MaChuDeNavigation.TenChuDe</span>
+                            }
+                        </div>
+
+                        <h2 class="sk-title">
+                            <a asp-action="Details" asp-route-id="@item.MaSuKien" class="sk-title-link">@item.TieuDe</a>
+                        </h2>
+
+                        <div class="sk-meta-list">
+                            <div class="sk-meta-item">
+                                <i class="bi bi-clock"></i>
+                                <span>@item.ThoiGianBatDau.ToString("HH:mm, dd/MM/yyyy")</span>
+                            </div>
+                            <div class="sk-meta-item">
+                                <i class="bi bi-geo-alt"></i>
+                                <span>@(item.DiaDiem ?? "Đang cập nhật")</span>
+                            </div>
+                            @if (!string.IsNullOrWhiteSpace(item.MaNguoiToChucNavigation?.HoTen))
+                            {
+                                <div class="sk-meta-item">
+                                    <i class="bi bi-person-badge"></i>
+                                    <span>@item.MaNguoiToChucNavigation.HoTen</span>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="sk-foot">
+                            @{
+                                var sucChuaCard = item.SucChua > 0 ? item.SucChua : 1;
+                                var daDkCard = Math.Clamp(sucChuaCard - conLai, 0, sucChuaCard);
+                                var pctCard = Math.Clamp((int)Math.Round(daDkCard * 100.0 / sucChuaCard), 0, 100);
+                            }
+                            <div>
+                                <span class="sk-seats @(conLai <= 0 ? "is-full" : "")">
+                                    @if (conLai > 0)
+                                    {
+                                        <span>Còn <strong>@conLai</strong> / @item.SucChua chỗ</span>
+                                    }
+                                    else
+                                    {
+                                        <strong>Đã hết chỗ</strong>
+                                    }
+                                </span>
+                                <div class="sk-cap-mini" aria-hidden="true">
+                                    <div class="sk-cap-mini-fill" style="width:@(pctCard)%"></div>
+                                </div>
+                            </div>
+                            <a asp-action="Details" asp-route-id="@item.MaSuKien" class="sk-link">
+                                Chi tiết <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</div>
